@@ -1,0 +1,43 @@
+:root {
+  --bg: #E8E1D1;
+  --bg-alt: #F1E4D1;
+  --cta: #E7C7BD;
+  --cta-hover: #dbb5a9;
+  --gold: #C5A059;
+  --text-dark: #4A4A4A;
+  --text-muted: #8a7a72;
+
+  --serif: 'Georgia', 'Times New Roman', serif;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font-family: var(--sans);
+  color: var(--text-dark);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+}
+
+main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+}
+
+img {
+  max-width: 100%;
+}

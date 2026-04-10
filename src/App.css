@@ -1,0 +1,234 @@
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 90svh;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.45) 75%,
+    #E8E1D1 100%
+  );
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 0 24px;
+  transition-delay: 0.2s;
+}
+
+.hero-sub {
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+
+.hero-content h1 {
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.05;
+  color: #fff;
+  margin: 0 0 16px;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.hero-desc {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  font-style: italic;
+}
+
+/* CTA Section */
+.cta-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.cta-section p {
+  font-size: 20px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cta-final {
+  background: var(--bg-alt);
+  padding: 96px 24px;
+}
+
+.cta-final h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 300;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.cta-final p {
+  margin: 0;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #2D391B;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 20px rgba(45, 57, 27, 0.4);
+}
+
+.whatsapp-btn:hover {
+  background: #1e2712;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(45, 57, 27, 0.55);
+}
+
+.whatsapp-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Portfolio */
+.portfolio {
+  padding: 80px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.portfolio h2,
+.video-section h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 300;
+  color: var(--text-dark);
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0 0 48px;
+  font-size: 17px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.portfolio-item {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--bg-alt);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Staggered delay for portfolio items */
+.portfolio-item:nth-child(1) { transition-delay: 0s; }
+.portfolio-item:nth-child(2) { transition-delay: 0.1s; }
+.portfolio-item:nth-child(3) { transition-delay: 0.2s; }
+.portfolio-item:nth-child(4) { transition-delay: 0.1s; }
+.portfolio-item:nth-child(5) { transition-delay: 0.2s; }
+.portfolio-item:nth-child(6) { transition-delay: 0.3s; }
+
+/* Video */
+.video-section {
+  padding: 80px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.video-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(197, 160, 89, 0.2);
+  border: 1px solid var(--bg-alt);
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-content {
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
